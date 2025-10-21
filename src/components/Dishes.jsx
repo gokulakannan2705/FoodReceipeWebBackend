@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Clock, Users, Star } from "lucide-react";
 import { mainDishesData } from "../data/card";
 
 const Dishes = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   return (
     <div className="p-10 bg-gray-50 min-h-screen">

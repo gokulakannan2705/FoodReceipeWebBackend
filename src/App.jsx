@@ -6,31 +6,59 @@ import Categories from "./components/Categories";
 import Features from "./components/Features";
 import Footer from "./Footer";
 import Dishes from "./components/Dishes";
-import ViewRecipePage from "./components/ViewReceipe"; // ✅ import this
+import ViewRecipePage from "./components/ViewReceipe";
 import LoginForm from "./components/LoginForm";
+import Login from "./Login";
 
 const App = () => {
   return (
     <Router>
-      <Navbar />
-      <main>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <LandingPage />
-                <Categories />
-                <Features />
-              </>
-            }
-          />
-          <Route path="/dishes/:category" element={<Dishes />} />
-          <Route path="/recipe/:id" element={<ViewRecipePage />} />
-           <Route path="/login" element={<LoginForm />} />
-        </Routes>
-      </main>
-      <Footer />
+      {/* Navbar and Footer should appear on every page except Login */}
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route
+          path="/home"
+          element={
+            <>
+              <Navbar />
+              <LandingPage />
+              <Categories />
+              <Features />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/dishes/:category"
+          element={
+            <>
+              <Navbar />
+              <Dishes />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/recipe/:id"
+          element={
+            <>
+              <Navbar />
+              <ViewRecipePage />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <>
+              <Navbar />
+              <LoginForm />
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
     </Router>
   );
 };
