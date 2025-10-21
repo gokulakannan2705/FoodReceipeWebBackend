@@ -9,12 +9,9 @@ const LandingPage = () => {
                     <h1 className="text-5xl font-bold mb-6 leading-snug">
                         Learn. <span className='text-orange-500'>Cook.</span> Share. <br /> Cooking Made Easy.
                     </h1>
-                    <p className="text-gray-600 text-base w-120 mb-[40px]">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat magni
-                        quidem illum vel dolore modi dolorum corporis ratione eius, facilis vitae
-                        culpa iusto nesciunt sed sint, animi deserunt ipsa ipsam.
+                    <p className="text-gray-600 text-base w-120 mb-6">
+                        Discover the joy of cooking with Tasty Bites. Learn simple recipes, explore flavors, and share your culinary creations. Make every meal delicious and enjoy cooking like never before.
                     </p>
-
                     <button className='bg-orange-500 px-4 py-3 rounded-full text-white font-medium'>Explore Categories</button>
                 </div>
 
