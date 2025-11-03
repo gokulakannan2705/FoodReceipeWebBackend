@@ -1,25 +1,33 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { mainDishesData } from "../data/card";
+import axios from "axios";
 
 const ViewRecipe = () => {
     const { id } = useParams();
-    const recipe = mainDishesData.find((item) => item.id === Number(id));
+    const [recipe, setRecipe] = useState(null);
 
-    if (!recipe)
-        return (
-            <p className="text-gray-500 text-center mt-10">No recipe found.</p>
-        );
+    useEffect(() => {
+        const fetchRecipe = async () => {
+            try {
+                const res = await axios.get(`http://localhost:5000/api/recipes/${id}`);
+                setRecipe(res.data);
+            } catch (error) {
+                console.error("Error fetching recipe:", error);
+            }
+        };
+        fetchRecipe();
+    }, [id]);
+
+
+    if (!recipe) return <p className="text-gray-500 text-center mt-10">Loading...</p>;
 
     return (
         <div className="max-w-5xl mx-auto mt-10 p-8 bg-white rounded-2xl shadow-lg border border-gray-100 relative mb-10">
             <div className="flex flex-col lg:flex-row gap-8">
-                {/* Text Content */}
                 <div className="flex-1 lg:pr-64">
                     <h1 className="text-4xl font-bold text-gray-800 mb-4">{recipe.title}</h1>
                     <p className="text-gray-600 mb-6 text-lg">{recipe.desc}</p>
 
-                    {/* Best Served With */}
                     {recipe.bestServedWith && (
                         <div className="mb-6">
                             <h2 className="text-2xl font-semibold text-gray-800 mb-2">Best Served With</h2>
@@ -27,7 +35,6 @@ const ViewRecipe = () => {
                         </div>
                     )}
 
-                    {/* Ingredients */}
                     <div className="mb-6">
                         <h2 className="text-2xl font-semibold text-gray-800 mb-2">Ingredients</h2>
                         <ul className="list-disc list-inside text-gray-700 space-y-1">
@@ -37,7 +44,6 @@ const ViewRecipe = () => {
                         </ul>
                     </div>
 
-                    {/* Instructions */}
                     <div className="mb-6">
                         <h2 className="text-2xl font-semibold text-gray-800 mb-2">Instructions</h2>
                         <ul className="list-decimal list-inside text-gray-700 space-y-1">
@@ -48,13 +54,12 @@ const ViewRecipe = () => {
                     </div>
                 </div>
 
-                {/* Image */}
                 {recipe.image && (
                     <div className="lg:absolute lg:top-8 lg:right-8 w-full lg:w-64 flex-shrink-0">
                         <img
                             src={recipe.image}
                             alt={recipe.title}
-                            className="rounded-xl object-center w-full  lg:h-64"
+                            className="rounded-xl object-center w-full lg:h-64"
                         />
                     </div>
                 )}

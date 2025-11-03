@@ -1,59 +1,47 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./Navbar";
+import Footer from "./Footer";
 import LandingPage from "./components/LandingPage";
 import Categories from "./components/Categories";
 import Features from "./components/Features";
-import Footer from "./Footer";
 import Dishes from "./components/Dishes";
 import ViewRecipePage from "./components/ViewReceipe";
-import LoginForm from "./components/LoginForm";
 import Login from "./Login";
+import AdminPanel from "./components/AdminPanel";
 
 const App = () => {
   return (
     <Router>
-      {/* Navbar and Footer should appear on every page except Login */}
       <Routes>
+        {/* Only Login Page - No Navbar or Footer */}
         <Route path="/" element={<Login />} />
+
+        {/* All Other Routes with Navbar & Footer */}
         <Route
-          path="/home"
+          path="*"
           element={
             <>
               <Navbar />
-              <LandingPage />
-              <Categories />
-              <Features />
-              <Footer />
-            </>
-          }
-        />
-        <Route
-          path="/dishes/:category"
-          element={
-            <>
-              <Navbar />
-              <Dishes />
-              <Footer />
-            </>
-          }
-        />
-        <Route
-          path="/recipe/:id"
-          element={
-            <>
-              <Navbar />
-              <ViewRecipePage />
-              <Footer />
-            </>
-          }
-        />
-        <Route
-          path="/login"
-          element={
-            <>
-              <Navbar />
-              <LoginForm />
+              {/* Main Page Routes */}
+              <Routes>
+                <Route
+                  path="/home"
+                  element={
+                    <>
+                      <LandingPage />
+                      <Categories />
+                      <Features />
+                    </>
+                  }
+                />
+                <Route path="/categories" element={<Categories />} />
+                <Route path="/features" element={<Features />} />
+                <Route path="/dishes/:category" element={<Dishes />} />
+                <Route path="/recipe/:id" element={<ViewRecipePage />} />
+                <Route path="/admin" element={<AdminPanel />} />
+              </Routes>
+
               <Footer />
             </>
           }

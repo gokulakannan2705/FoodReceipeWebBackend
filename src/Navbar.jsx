@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Search, Heart, User, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -58,11 +59,28 @@ const Navbar = () => {
 
         <div className="font-medium text-[16px]">
           <ul className="flex items-center gap-8">
-            <li>Home</li>
-            <li>Categories</li>
-            <li>About</li>
-            <li>Contact Us</li>
+            <li>
+              <Link to="/home" className="hover:text-orange-500 transition">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link to="/categories" className="hover:text-orange-500 transition">
+                Categories
+              </Link>
+            </li>
+            <li>
+              <Link to="/features" className="hover:text-orange-500 transition">
+                Recipes
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-orange-500 transition">
+                Contact Us
+              </Link>
+            </li>
           </ul>
+
         </div>
 
         <div className="flex items-center gap-6 text-gray-700">
@@ -96,8 +114,8 @@ const Navbar = () => {
                   key={r}
                   type="button"
                   className={`px-4 py-2 rounded-md font-medium transition ${role === r
-                      ? "bg-orange-500 text-white shadow-md"
-                      : "bg-gray-100 text-gray-600 hover:bg-orange-100"
+                    ? "bg-orange-500 text-white shadow-md"
+                    : "bg-gray-100 text-gray-600 hover:bg-orange-100"
                     }`}
                   onClick={() => {
                     setRole(r);
@@ -123,8 +141,8 @@ const Navbar = () => {
                     onChange={handleChange}
                     placeholder="Enter full name"
                     className={`w-full px-3 py-2 border rounded-md outline-none text-sm ${errors.name
-                        ? "border-red-500 focus:ring-red-500"
-                        : "border-gray-300 focus:ring-orange-500"
+                      ? "border-red-500 focus:ring-red-500"
+                      : "border-gray-300 focus:ring-orange-500"
                       }`}
                   />
                   {errors.name && (
@@ -144,8 +162,8 @@ const Navbar = () => {
                   onChange={handleChange}
                   placeholder="Enter email"
                   className={`w-full px-3 py-2 border rounded-md outline-none text-sm ${errors.email
-                      ? "border-red-500 focus:ring-red-500"
-                      : "border-gray-300 focus:ring-orange-500"
+                    ? "border-red-500 focus:ring-red-500"
+                    : "border-gray-300 focus:ring-orange-500"
                     }`}
                 />
                 {errors.email && (
@@ -164,8 +182,8 @@ const Navbar = () => {
                   onChange={handleChange}
                   placeholder="Enter password"
                   className={`w-full px-3 py-2 border rounded-md outline-none text-sm ${errors.password
-                      ? "border-red-500 focus:ring-red-500"
-                      : "border-gray-300 focus:ring-orange-500"
+                    ? "border-red-500 focus:ring-red-500"
+                    : "border-gray-300 focus:ring-orange-500"
                     }`}
                 />
                 {errors.password && (
@@ -185,8 +203,8 @@ const Navbar = () => {
                     onChange={handleChange}
                     placeholder="Confirm password"
                     className={`w-full px-3 py-2 border rounded-md outline-none text-sm ${errors.confirmPassword
-                        ? "border-red-500 focus:ring-red-500"
-                        : "border-gray-300 focus:ring-orange-500"
+                      ? "border-red-500 focus:ring-red-500"
+                      : "border-gray-300 focus:ring-orange-500"
                       }`}
                   />
                   {errors.confirmPassword && (
